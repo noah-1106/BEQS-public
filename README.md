@@ -49,6 +49,8 @@ BEQS 因此把质量管理的起点放在**业务目标和用户可观察结果*
 
 - [项目章程](docs/CHARTER.md)：使命、核心术语、原则和非目标。
 - [方法 v0.1](docs/METHOD-v0.1.md)：业务能力、失效范围、用户任务状态、异步响应落笔、请求合并、连接恢复、副作用和分层证据。
+- [业务能力候选盘点](docs/CAPABILITY-TRIAGE.md)：决定先给哪条能力建基线的五个维度、排序规则和不应选择的候选。
+- [熔断规则](docs/STOP-RULE.md)：验证连续失败、结论矛盾或靠改判定标准才变绿时的暂停点与质疑记录格式。
 - [UI/UX 质量基线](docs/UIUX-QUALITY.md)：以业务任务、公开设计原则、真实截图和人工验收进行界面评审。
 - [路线图](docs/ROADMAP.md)：按验证结果推进的后续方向。
 
@@ -68,13 +70,15 @@ BEQS 因此把质量管理的起点放在**业务目标和用户可观察结果*
 
 不需要安装依赖：
 
-1. 选择一条关键业务能力，复制 `templates/business-capability.md`。
+1. 按 [业务能力候选盘点](docs/CAPABILITY-TRIAGE.md) 选一条关键业务能力，复制 `templates/business-capability.md`，并写明选择理由。
 2. 用用户语言写出目标、可观察结果、实现链和必须保持的不变量。
 3. 变更前复制 `templates/change-impact.md`，列出业务影响，而不只是修改文件。
 4. 按风险选择验证层次，用 `templates/verification-record.md` 保存真实结果。
 5. 清理代码前使用 `templates/dead-code-review.md`，证明可以删除，而不是猜测可以删除。
 
 可以只从一条高风险业务链开始。低成本采用意味着减少无关文档和重复劳动，不意味着省略必要的高风险验收。
+
+验证连续失败或出现结论矛盾时，按 [熔断规则](docs/STOP-RULE.md) 停下来写质疑记录，不要继续换写法重试。
 
 ## 证据状态
 
